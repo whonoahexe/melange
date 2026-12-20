@@ -1,0 +1,7 @@
+# Marketplace downloads and leftovers (reinstallable)
+CustomApps/marketplace/
+CustomApps/marketplace-tmp/
+CustomApps/marketplace-dist.zip
+Themes/marketplace/
+
+.DS_Store

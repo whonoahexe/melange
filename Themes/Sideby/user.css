@@ -1,0 +1,920 @@
+/* ==========================================================================
+   Sideby for Spotify
+   Derived from @sideby/tokens. Typographic and editorial: near-black,
+   pure greys, one burnt-orange accent (~10% of a screen), Space Grotesk with
+   uppercase Space Mono labels, pill controls, flat surfaces, 1px hairlines.
+   ========================================================================== */
+
+/* ---------- 1. Tokens ---------------------------------------------------- */
+:root {
+  /* type */
+  --sb-sans: "Space Grotesk Variable", "Space Grotesk", "Avenir Next", ui-sans-serif, system-ui, sans-serif;
+  --sb-mono: "Space Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sb-fs-1: 0.64rem;
+  --sb-fs-2: 0.7rem;
+  --sb-fs-3: 0.76rem;
+  --sb-fs-4: 0.82rem;
+  --sb-fs-5: 0.9rem;
+  --sb-fs-6: 1rem;
+  --sb-fs-7: 1.3rem;
+  --sb-fs-fluid-3: clamp(1.15rem, 2.5vw, 1.65rem);
+  --sb-fs-fluid-4: clamp(1.35rem, 3vw, 2rem);
+  --sb-fs-display-1: clamp(1.8rem, 4vw, 2.7rem);
+  --sb-fs-display-3: clamp(2.8rem, 6vw, 5.75rem);
+  --sb-ls-tighter: -0.07em;
+  --sb-ls-tight: -0.035em;
+  --sb-ls-wider: 0.08em;
+  --sb-ls-widest: 0.12em;
+
+  /* space (1.35x density) */
+  --sb-space-1: 0.3375rem;
+  --sb-space-1-5: 0.5063rem;
+  --sb-space-2: 0.675rem;
+  --sb-space-2-5: 0.8438rem;
+  --sb-space-3: 1.0125rem;
+  --sb-space-4: 1.35rem;
+  --sb-space-5: 1.6875rem;
+  --sb-space-6: 2.025rem;
+  --sb-space-8: 2.7rem;
+
+  /* size + shape */
+  --sb-control-xs: 1.75rem;
+  --sb-control-sm: 2.25rem;
+  --sb-control-md: 2.5rem;
+  --sb-control-lg: 2.75rem;
+  --sb-radius: 1.25rem;          /* controls + surfaces */
+  --sb-radius-inner: 0.75rem;    /* a shape nested in a padded surface */
+  --sb-radius-mark: 0.3125rem;
+
+  /* colour */
+  --sb-bg: var(--spice-main);
+  --sb-fg: var(--spice-text);
+  --sb-muted-fg: var(--spice-subtext);
+  --sb-card: var(--spice-card);
+  --sb-sidebar: var(--spice-sidebar);
+  --sb-popover: var(--spice-main-elevated);
+  --sb-muted: var(--spice-highlight);
+  --sb-border: var(--spice-border);
+  --sb-border-control: var(--spice-border-control);
+  --sb-border-faint: color-mix(in oklch, var(--sb-border) 55%, transparent);
+  --sb-primary: var(--spice-button);
+  --sb-primary-text: var(--spice-accent-text);
+  --sb-ring: var(--spice-button-active);
+  --sb-primary-tint: color-mix(in oklch, var(--sb-primary) 9%, transparent);
+  --sb-primary-border: color-mix(in oklch, var(--sb-primary) 65%, var(--sb-border));
+  --sb-state-hover: color-mix(in oklch, var(--sb-fg) 6%, transparent);
+  --sb-veil: color-mix(in oklch, var(--sb-muted) 55%, transparent);
+  --sb-sel: color-mix(in oklch, var(--sb-primary) 40%, transparent);
+  --sb-hairline: 1px solid var(--sb-border);
+  --sb-shadow-popover: 0 1rem 2.5rem 0 color-mix(in oklab, var(--spice-shadow) 18%, transparent);
+
+  /* motion */
+  --sb-fast: 150ms;
+  --sb-base: 200ms;
+  --sb-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* ---------- 2. Encore overrides --------------------------------------------
+   Spotify's design system reads these. Override them at the root and in every
+   "set" so the variants (bright-accent, inverted, announcement) stop leaking
+   Spotify green and blue. */
+:root,
+.encore-dark-theme,
+.encore-light-theme,
+.encore-base-set,
+.encore-muted-accent-set,
+.encore-over-media-set,
+.encore-medium-devices-theme {
+  --background-base: var(--sb-bg) !important;
+  --background-highlight: var(--sb-muted) !important;
+  --background-press: var(--spice-highlight-elevated) !important;
+  --background-elevated-base: var(--sb-popover) !important;
+  --background-elevated-highlight: var(--sb-muted) !important;
+  --background-elevated-press: var(--spice-highlight-elevated) !important;
+  --background-tinted-base: var(--sb-state-hover) !important;
+  --background-tinted-highlight: color-mix(in oklch, var(--sb-fg) 10%, transparent) !important;
+  --background-tinted-press: color-mix(in oklch, var(--sb-fg) 14%, transparent) !important;
+  --text-base: var(--sb-fg) !important;
+  --text-subdued: var(--sb-muted-fg) !important;
+  --text-bright-accent: var(--sb-primary-text) !important;
+  --text-positive: var(--sb-primary-text) !important;
+  --text-announcement: var(--sb-fg) !important;
+  --essential-base: var(--sb-fg) !important;
+  --essential-subdued: var(--sb-border-control) !important;
+  --essential-bright-accent: var(--sb-primary-text) !important;
+  --essential-positive: var(--sb-primary-text) !important;
+  --essential-announcement: var(--sb-fg) !important;
+  --decorative-base: var(--sb-fg) !important;
+  --decorative-subdued: var(--sb-muted) !important;
+}
+/* Primary fills: the one accent action */
+.encore-bright-accent-set,
+.encore-inverted-light-set,
+.encore-announcement-set {
+  --background-base: var(--sb-primary) !important;
+  --background-highlight: var(--sb-ring) !important;
+  --background-press: var(--sb-primary) !important;
+  --text-base: #fff7ed !important;
+  --essential-base: #fff7ed !important;
+}
+
+/* Album-colour washes: Spotify writes --background-base inline from cover art.
+   Neutralise it at the source, so every header, action bar and strip goes flat. */
+[style*="--background-base"] {
+  --background-base: transparent !important;
+  --background-base-min-contrast: transparent !important;
+  --background-base-70: transparent !important;
+  --background-highlight: var(--sb-muted) !important;
+  --background-press: var(--spice-highlight-elevated) !important;
+  --background-elevated-base: var(--sb-popover) !important;
+  --background-elevated-highlight: var(--sb-muted) !important;
+  --background-elevated-press: var(--spice-highlight-elevated) !important;
+  --background-tinted-base: var(--sb-state-hover) !important;
+  --text-base: var(--sb-fg) !important;
+  --text-subdued: var(--sb-muted-fg) !important;
+  --essential-base: var(--sb-fg) !important;
+}
+
+/* Home header paints the art colour inline */
+.main-view-container__scroll-node-child main > div > div[style^="background-color"]:empty,
+.main-view-container__scroll-node-child main > div[style^="background-color"]:empty {
+  background: none !important;
+  background-color: transparent !important;
+}
+
+/* Header text is coloured inline for "over cover art" (white). Headers are flat now,
+   so hand them back the theme's text colours; over-image cards keep their white. */
+.main-entityHeader-container [style*="--text-"] {
+  --text-base: var(--sb-fg) !important;
+  --text-subdued: var(--sb-muted-fg) !important;
+}
+
+/* Lyrics colours are inline too */
+[style*="--lyrics-color"] {
+  --lyrics-color-background: var(--sb-bg) !important;
+  --lyrics-color-active: var(--sb-fg) !important;
+  --lyrics-color-inactive: var(--sb-border-control) !important;
+  --lyrics-color-passed: color-mix(in oklch, var(--sb-muted-fg) 55%, transparent) !important;
+  --lyrics-color-messaging: var(--sb-muted-fg) !important;
+}
+
+/* ---------- 3. Type -------------------------------------------------------- */
+html, body {
+  font-family: var(--sb-sans) !important;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+body *:not(code):not(pre) { font-family: inherit; }
+[class*="encore-text"], .main-type-mesto, .main-type-ballad, .main-type-canon, .main-type-alto,
+.main-type-bass, .main-type-cello, .main-type-finale, .main-type-mestoBold, .main-type-balladBold,
+.main-type-minuet, .main-type-viola, input, button, textarea, select {
+  font-family: var(--sb-sans) !important;
+}
+::selection { background: var(--sb-sel); }
+
+/* Headings: sans, tight tracking, sentence case */
+h1, h2, h3,
+.encore-text-headline-large, .encore-text-headline-medium,
+.encore-text-title-large, .encore-text-title-medium, .encore-text-title-small {
+  letter-spacing: var(--sb-ls-tight) !important;
+  font-weight: 600 !important;
+}
+
+/* Label voice: mono, uppercase, widest tracking */
+.main-entityHeader-pretitle,
+.main-entityHeader-metaData, .main-entityHeader-metaData *,
+.main-trackList-trackListHeaderRow, .main-trackList-trackListHeaderRow *,
+.main-shelf-header .main-type-mesto, .main-shelf-header a[href] > span,
+.main-seeAll-link, a[class*="see-all"], [data-testid="see-all-link"],
+.main-yourLibraryX-libraryRootlist [class*="list-row-details"],
+.main-yourLibraryX-filterArea button, .main-yourLibraryX-libraryFilter,
+.main-nowPlayingWidget-trackInfo .main-trackInfo-artists,
+.main-trackInfo-artists, .main-trackInfo-artists a,
+.main-nowPlayingView-section .main-nowPlayingView-sectionHeaderText,
+.main-nowPlayingWidget-nowPlaying [class*="encore-text-marginal"],
+.main-nowPlayingWidget-nowPlaying [class*="encore-text-marginal"] a,
+[data-testid="settings-page"] h2 {
+  font-family: var(--sb-mono) !important;
+  font-weight: 400 !important;
+  font-size: var(--sb-fs-2) !important;
+  letter-spacing: var(--sb-ls-widest) !important;
+  text-transform: uppercase;
+}
+
+/* Numerals and timecodes */
+.playback-bar__progress-time-elapsed, .playback-bar__progress-time,
+[data-testid="playback-position"], [data-testid="playback-duration"],
+.main-trackList-number, .main-trackList-rowDuration, .main-trackList-rowPlayCount,
+.main-trackList-rowSectionVariable [class*="encore-text"] {
+  font-family: var(--sb-mono) !important;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--sb-fs-2) !important;
+  letter-spacing: 0.02em !important;
+}
+
+/* ---------- 4. Shell: panels are Sideby surfaces -------------------------
+   Every panel is a card on the near-black canvas: 20px radius, 1px hairline,
+   an 8px gap (spacing step 1.5). Panels clip their contents, so inner layers
+   (scroll views, canvases, headers) take the panel's curve and never poke out. */
+.Root { --panel-gap: var(--sb-space-1-5) !important; }
+.Root__top-container { background: var(--sb-bg) !important; }
+.Root__globalNav { background: var(--sb-bg) !important; }
+
+.Root__nav-bar, .Root__main-view, .Root__right-sidebar, .main-nowPlayingBar-container {
+  border-radius: var(--sb-radius) !important;
+  box-shadow: inset 0 0 0 1px var(--sb-border) !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  background: var(--sb-bg) !important;
+  /* clip-path keeps scroll layers and video canvases inside the curve too */
+  clip-path: inset(0 round var(--sb-radius));
+}
+/* Inner layers: no corners or borders of their own; the panel draws the shape */
+.Root__right-sidebar-peek, .Root__right-sidebar-peekContent, .Root__right-sidebar-overlayWrapper,
+.main-view-container, .main-nowPlayingView-container,
+.main-yourLibraryX-libraryContainer, .main-yourLibraryX-library,
+.Root__right-sidebar section, .Root__right-sidebar aside {
+  border-radius: inherit !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+.Root__right-sidebar-peek, .Root__right-sidebar-peekContent, .main-nowPlayingView-container { border-radius: var(--sb-radius) !important; }
+/* The hairline sits on top of scrolling content, so it never disappears under it */
+.Root__nav-bar::after, .Root__main-view::after, .Root__right-sidebar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px var(--sb-border);
+  pointer-events: none;
+  z-index: 10;
+}
+.Root__nav-bar, .Root__main-view, .Root__right-sidebar { position: relative; }
+/* Resize handles: Spotify hangs them in the gap outside the panel, where the clip
+   hides them. Pull them just inside the edge, above the hairline layer. */
+.LayoutResizer__inline-start { inset-inline-start: 0 !important; }
+.LayoutResizer__inline-end { inset-inline-end: 0 !important; }
+.LayoutResizer__resize-bar { z-index: 11 !important; }
+/* The library panel takes the sidebar step */
+.Root__nav-bar { background: var(--sb-sidebar) !important; }
+
+.Root__now-playing-bar {
+  background: var(--sb-bg) !important;
+  padding: var(--panel-gap) !important;
+  position: relative;
+  z-index: 2;
+}
+.main-nowPlayingBar-container { padding: var(--sb-space-2) var(--sb-space-3) !important; }
+.main-topBar-background { background: var(--sb-bg) !important; border-bottom: 1px solid var(--sb-border-faint); }
+.main-topBar-container { background: transparent !important; }
+
+/* Global search input: pill, control border */
+.main-globalNav-searchInputContainer input,
+.main-globalNav-searchInputWrapper input {
+  background: var(--sb-card) !important;
+  border-radius: var(--sb-radius) !important;
+  box-shadow: inset 0 0 0 1px var(--sb-border-control) !important;
+  font-size: var(--sb-fs-5) !important;
+}
+.main-globalNav-searchInputContainer input:hover { box-shadow: inset 0 0 0 1px var(--sb-muted-fg) !important; }
+.main-globalNav-searchInputTextWrapper > span { background: none !important; }
+.main-globalNav-searchInputContainer input::placeholder { color: var(--sb-muted-fg); }
+
+/* ---------- 5. Entity headers (album, playlist, show) ---------------------- */
+.main-entityHeader-container {
+  background: none !important;
+  border-bottom: var(--sb-hairline);
+  min-height: 0 !important;
+  max-height: none !important;
+  height: auto !important;
+}
+.main-entityHeader-backgroundColor, .main-entityHeader-overlay,
+.main-actionBarBackground-background { background: none !important; }
+.main-entityHeader-contentWrapper {
+  align-items: flex-end !important;
+  gap: var(--sb-space-5) !important;
+  padding-top: calc(64px + var(--sb-space-5)) !important;
+  padding-bottom: var(--sb-space-6) !important;
+}
+.main-entityHeader-imageContainer, .main-entityHeader-image, img.main-entityHeader-image {
+  border-radius: var(--sb-radius) !important;
+  box-shadow: none !important;
+}
+.main-entityHeader-shadow { box-shadow: none !important; }
+.main-entityHeader-headerText { gap: var(--sb-space-2) !important; }
+
+/* Eyebrow: the accent label voice */
+.main-entityHeader-pretitle { color: var(--sb-primary-text) !important; }
+
+.main-entityHeader-title h1, .main-entityHeader-title .encore-text-headline-large,
+[data-testid="entityTitle"] h1 {
+  font-size: var(--sb-fs-display-3) !important;
+  line-height: 0.9 !important;
+  letter-spacing: var(--sb-ls-tighter) !important;
+  font-weight: 600 !important;
+  padding-block: var(--sb-space-1) !important;
+}
+.main-entityHeader-metaData { color: var(--sb-muted-fg) !important; gap: var(--sb-space-1-5); }
+.main-entityHeader-metaData a { color: var(--sb-fg) !important; }
+.main-entityHeader-divider { opacity: 0.6; }
+
+/* Artist hero: keep the photo, drain it to greyscale so the accent stays the only colour */
+[data-testid="background-image"] {
+  filter: grayscale(1) contrast(1.05) brightness(0.8);
+}
+section[data-testid="artist-page"] h1 {
+  font-size: var(--sb-fs-display-3) !important;
+  line-height: 0.9 !important;
+  letter-spacing: var(--sb-ls-tighter) !important;
+}
+[data-testid="artist-page"] svg[class*="verified" i],
+[data-testid="artist-page"] [data-encore-id="verifiedBadge"] { color: var(--sb-primary-text) !important; fill: var(--sb-primary-text) !important; }
+
+/* ---------- 6. Action bar + buttons --------------------------------------- */
+.main-actionBar-ActionBar, .main-actionBar-ActionBarRow { background: none !important; }
+
+/* Primary play: accent fill, no green, no scale-on-hover */
+[class*="button-primary__inner"] {
+  background-color: var(--sb-primary) !important;
+  color: #fff7ed !important;
+  box-shadow: none !important;
+  transition: background-color var(--sb-fast) var(--sb-ease) !important;
+}
+button:hover > [class*="button-primary__inner"],
+a:hover > [class*="button-primary__inner"] { background-color: var(--sb-ring) !important; transform: none !important; }
+
+/* Secondary / outline buttons: hairline pill, action voice */
+[class*="button-secondary__inner"], [data-encore-id="buttonSecondary"] {
+  border-radius: var(--sb-radius) !important;
+  box-shadow: inset 0 0 0 1px var(--sb-border-control) !important;
+  border: 0 !important;
+  font-family: var(--sb-sans) !important;
+  font-size: var(--sb-fs-3) !important;
+  font-weight: 600 !important;
+  letter-spacing: var(--sb-ls-widest) !important;
+  text-transform: uppercase;
+}
+[class*="button-secondary__inner"]:hover, [data-encore-id="buttonSecondary"]:hover {
+  box-shadow: inset 0 0 0 1px var(--sb-fg) !important;
+  background: var(--sb-state-hover) !important;
+  transform: none !important;
+}
+/* Ghost icon buttons in the action bar get a hover pill */
+.main-actionBar-ActionBarRow [class*="tertiary--icon-only"],
+.main-actionBar-ActionBarRow button[aria-haspopup] {
+  border-radius: var(--sb-radius) !important;
+  transition: background-color var(--sb-fast) var(--sb-ease);
+}
+.main-actionBar-ActionBarRow [class*="tertiary--icon-only"]:hover { background: var(--sb-state-hover) !important; transform: none !important; }
+
+/* Press nudge: only on buttons this theme styles, so Spotify's own transforms survive */
+.player-controls__buttons button:active:not([disabled]),
+.main-nowPlayingBar-extraControls button:active:not([disabled]),
+[data-encore-id="buttonSecondary"]:active:not([disabled]) { transform: translateY(1px) !important; }
+button, [role="button"], input, [class*="__inner"] { border-radius: var(--sb-radius); }
+
+/* ---------- 7. Tracklist: a typographic table ----------------------------- */
+.main-trackList-trackList { --row-height: 3.5rem; }
+.main-trackList-trackListHeader { background: var(--sb-bg) !important; }
+.main-trackList-trackListHeaderRow {
+  border-bottom: var(--sb-hairline) !important;
+  color: var(--sb-muted-fg) !important;
+}
+.main-trackList-rowSeperator { display: none !important; }
+.main-trackList-trackListRow {
+  border-radius: 0 !important;
+  border-bottom: 1px solid var(--sb-border-faint);
+  transition: background-color var(--sb-fast) var(--sb-ease);
+}
+.main-trackList-trackListRow:hover { background: var(--sb-state-hover) !important; }
+.main-trackList-trackListRow:focus-within { background: var(--sb-state-hover) !important; }
+.main-trackList-selected, .main-trackList-trackListRow[aria-selected="true"] {
+  background: var(--sb-primary-tint) !important;
+}
+.main-trackList-rowTitle { font-size: var(--sb-fs-5) !important; font-weight: 500 !important; }
+.main-trackList-rowSubTitle, .main-trackList-rowSubTitle a { color: var(--sb-muted-fg) !important; }
+.main-trackList-rowImage, .main-trackList-rowSectionStart img { border-radius: var(--sb-radius-mark) !important; }
+
+/* Playing row: accent text + weight + left rule (the non-colour cues) */
+.main-trackList-trackListRow:has(.main-trackList-playingIcon),
+.main-trackList-trackListRow:has(.main-trackList-rowTitle[class*="bright-accent"]),
+.main-trackList-active {
+  background: var(--sb-primary-tint) !important;
+  box-shadow: inset 3px 0 0 var(--sb-primary);
+}
+.main-trackList-trackListRow:has(.main-trackList-playingIcon) .main-trackList-rowTitle,
+.main-trackList-active .main-trackList-rowTitle,
+.main-trackList-rowTitle[class*="bright-accent"] {
+  color: var(--sb-primary-text) !important;
+  font-weight: 600 !important;
+}
+.main-trackList-playingIcon { color: var(--sb-primary-text) !important; }
+/* Liked check marks: the accent, matching the playing row */
+.main-trackList-rowSectionEnd button[aria-checked="true"] svg,
+.main-addButton-active svg { color: var(--sb-primary-text) !important; fill: var(--sb-primary-text) !important; }
+
+/* ---------- 8. Home, shelves, cards --------------------------------------- */
+.main-shelf-header h2, .main-shelf-title, section[data-testid="home-page"] h2,
+.main-shelf-header [class*="encore-text-title"] {
+  font-size: var(--sb-fs-fluid-3) !important;
+  letter-spacing: var(--sb-ls-tight) !important;
+  font-weight: 600 !important;
+}
+.main-shelf-shelf, .main-shelf-header { border: 0; }
+.main-shelf-header { padding-top: var(--sb-space-5); border-top: 1px solid var(--sb-border-faint); }
+.main-shelf-header a, .main-shelf-header a span { color: var(--sb-muted-fg) !important; }
+.main-shelf-header a:hover, .main-shelf-header a:hover span { color: var(--sb-fg) !important; text-decoration: underline; text-decoration-color: var(--sb-primary-border); }
+
+/* Cards: open, flat, no box. Hover is a quiet fill */
+.main-card-card, .Card {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: var(--sb-radius) !important;
+  box-shadow: none !important;
+  transition: background-color var(--sb-fast) var(--sb-ease) !important;
+}
+.main-card-card:hover, .Card:hover, .main-card-card:focus-within { background: var(--sb-state-hover) !important; }
+.main-card-cardContainer, .main-card-imageContainer { background: none !important; }
+.main-cardImage-imageWrapper {
+  background: var(--sb-muted) !important;
+  border-radius: var(--sb-radius-inner) !important;
+  box-shadow: none !important;
+}
+.main-cardImage-image, .main-card-imageContainer img { border-radius: var(--sb-radius-inner) !important; box-shadow: none !important; }
+.main-cardImage-circular, .main-cardImage-circular img { border-radius: 50% !important; }
+.main-cardHeader-text { letter-spacing: -0.01em !important; font-weight: 600 !important; }
+.main-cardSubHeader { color: var(--sb-muted-fg) !important; }
+/* The card hover play button: accent, no lift, no shadow */
+.main-card-PlayButtonContainer, .main-card-PlayButtonContainer * { box-shadow: none !important; }
+
+/* Home shortcut grid: hairline rows, not grey slabs */
+section[data-testid="home-page"] [data-testid="home-short-cuts"] a,
+[data-encore-id="card"][class*="shortcut"],
+.view-homeShortcutsGrid-shortcut {
+  border-radius: var(--sb-radius-inner) !important;
+}
+.view-homeShortcutsGrid-shortcut {
+  background: transparent !important;
+  box-shadow: inset 0 0 0 1px var(--sb-border) !important;
+  overflow: hidden;
+}
+.view-homeShortcutsGrid-shortcut:hover { background: var(--sb-state-hover) !important; }
+
+/* Filter chips (home, search, library): veil fill, hairline, mono label.
+   Selected chips carry encore-inverted-light-set; these rules beat the primary fill. */
+span[class*="legacy-chip__inner"] {
+  font-family: var(--sb-mono) !important;
+  font-size: var(--sb-fs-2) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--sb-ls-widest) !important;
+  text-transform: uppercase;
+  border-radius: var(--sb-radius) !important;
+  /* opaque fills: Spotify nests a secondary chip under the primary one */
+  background: color-mix(in oklch, var(--sb-muted) 55%, var(--sb-bg)) !important;
+  box-shadow: inset 0 0 0 1px var(--sb-border) !important;
+  color: var(--sb-fg) !important;
+  transition: background-color var(--sb-fast) var(--sb-ease);
+}
+[class*="legacy-chip"]:hover > span[class*="legacy-chip__inner"] { background: color-mix(in oklch, var(--sb-fg) 6%, var(--sb-bg)) !important; }
+span[class*="legacy-chip__inner--selected"] {
+  background: color-mix(in oklch, var(--sb-primary) 9%, var(--sb-bg)) !important;
+  box-shadow: inset 0 0 0 1px var(--sb-primary-border) !important;
+  color: var(--sb-primary-text) !important;
+}
+/* A chip group nests the secondary chip under the primary: the inner one reads as plain fg */
+span[class*="legacy-chip__inner--secondary"][class*="--selected"] {
+  color: var(--sb-fg) !important;
+  background: color-mix(in oklch, var(--sb-muted) 55%, var(--sb-bg)) !important;
+  box-shadow: inset 0 0 0 1px var(--sb-border) !important;
+}
+/* Spotify tucks the follow-up chip (MUSIC > FOLLOWING, PLAYLISTS > BY YOU) 32-64px under
+   the selected one. That reads with flat fills, but Sideby's outlined pills show through
+   each other, so the pair sits side by side like every other chip. The offset lives on
+   hashed wrapper divs, so these select by structure: the wrapper right after a selected chip. */
+[class*="legacy-chip--secondary"]:not(:first-child),
+div:has([class*="legacy-chip--selected"]) + div:has(> [class*="legacy-chip"]),
+div:has([class*="legacy-chip--selected"]) + div:has(> div > [class*="legacy-chip"]) {
+  margin-inline-start: 0 !important;
+  z-index: auto !important;
+}
+span[class*="legacy-chip__inner--secondary"],
+div:has([class*="legacy-chip--selected"]) + div span[class*="legacy-chip__inner"] {
+  padding-inline-start: var(--encore-spacing-tighter) !important;
+}
+
+[class*="chip"][role="checkbox"], [class*="chip"] > [class*="Chip"],
+.search-searchCategory-categoryGrid button[role="checkbox"],
+button[role="checkbox"] > span[class*="chip"],
+[data-encore-id="chip"] {
+  font-family: var(--sb-mono) !important;
+  font-size: var(--sb-fs-2) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--sb-ls-widest) !important;
+  text-transform: uppercase;
+  border-radius: var(--sb-radius) !important;
+}
+button[role="checkbox"] > span, [data-encore-id="chip"] {
+  background: var(--sb-veil) !important;
+  box-shadow: inset 0 0 0 1px var(--sb-border) !important;
+  color: var(--sb-fg) !important;
+}
+button[role="checkbox"]:hover > span { background: var(--sb-state-hover) !important; }
+button[role="checkbox"][aria-checked="true"] > span,
+[data-encore-id="chip"][aria-checked="true"] {
+  background: var(--sb-primary-tint) !important;
+  box-shadow: inset 0 0 0 1px var(--sb-primary-border) !important;
+  color: var(--sb-primary-text) !important;
+}
+
+/* Sticky filter row (home, search): give it the canvas so it doesn't float over cards */
+div:has(> div.contentSpacing > .search-searchCategory-contentArea) {
+  background: var(--sb-bg) !important;
+}
+
+/* ---------- 9. Search: neutral category tiles ----------------------------- */
+section[aria-label="Browse all"] a > div,
+.search-searchCategory-categoryGrid a > div {
+  background-color: var(--sb-card) !important;
+  box-shadow: inset 0 0 0 1px var(--sb-border) !important;
+  border-radius: var(--sb-radius) !important;
+  transition: background-color var(--sb-fast) var(--sb-ease);
+}
+section[aria-label="Browse all"] a:hover > div { background-color: var(--sb-muted) !important; }
+section[aria-label="Browse all"] a > div span,
+section[aria-label="Browse all"] a > div h3 {
+  font-size: var(--sb-fs-7) !important;
+  letter-spacing: var(--sb-ls-tight) !important;
+  font-weight: 600 !important;
+}
+section[aria-label="Browse all"] a > div img { border-radius: var(--sb-radius-mark) !important; box-shadow: none !important; }
+.search-searchCategory-contentArea [class*="encore-text-headline"] { letter-spacing: var(--sb-ls-tight) !important; }
+
+/* ---------- 10. Library sidebar ------------------------------------------- */
+.main-yourLibraryX-header, .main-yourLibraryX-libraryFilter, .main-yourLibraryX-filterArea {
+  background: var(--sb-sidebar) !important;
+}
+.main-yourLibraryX-collapseButton, .main-yourLibraryX-collapseButton span,
+.main-yourLibraryX-header h1, .main-yourLibraryX-header [class*="encore-text"] {
+  font-family: var(--sb-mono) !important;
+  font-size: var(--sb-fs-2) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--sb-ls-widest) !important;
+  text-transform: uppercase;
+  color: var(--sb-muted-fg) !important;
+}
+.main-yourLibraryX-header { border-bottom: 1px solid var(--sb-border-faint); }
+.main-yourLibraryX-libraryRootlist [class*="legacy-box--interactive"],
+.main-yourLibraryX-listItem [class*="legacy-box--interactive"] {
+  border-radius: var(--sb-radius-inner) !important;
+  transition: background-color var(--sb-fast) var(--sb-ease);
+}
+.main-yourLibraryX-libraryRootlist [class*="legacy-box--interactive"]:hover { background: var(--sb-state-hover) !important; }
+.main-yourLibraryX-libraryRootlist img { border-radius: var(--sb-radius-mark) !important; }
+.main-yourLibraryX-libraryRootlist [class*="list-row-title"] { font-size: var(--sb-fs-5) !important; font-weight: 500 !important; }
+.main-yourLibraryX-libraryRootlist [class*="list-row-details"] { color: var(--sb-muted-fg) !important; font-size: var(--sb-fs-1) !important; }
+.main-yourLibraryX-libraryRootlist [class*="list-row-details"] svg { color: var(--sb-primary-text) !important; fill: var(--sb-primary-text) !important; }
+/* Current item: selected recipe + left rule */
+.main-yourLibraryX-libraryRootlist [aria-selected="true"] [class*="legacy-box--interactive"],
+.main-yourLibraryX-libraryRootlist [aria-current="page"],
+.main-yourLibraryX-libraryRootlist [class*="legacy-box--selected"] {
+  background: var(--sb-primary-tint) !important;
+  box-shadow: inset 3px 0 0 var(--sb-primary) !important;
+}
+.main-yourLibraryX-libraryRootlist [aria-selected="true"] [class*="list-row-title"] { color: var(--sb-primary-text) !important; font-weight: 600 !important; }
+.main-yourLibraryX-libraryRootlist [class*="list-row-title"][class*="bright-accent"] { color: var(--sb-primary-text) !important; }
+.x-filterBox-filterInput, .x-filterBox-expandButton { border-radius: var(--sb-radius) !important; }
+.x-filterBox-filterInput { background: var(--sb-card) !important; box-shadow: inset 0 0 0 1px var(--sb-border-control) !important; }
+
+/* ---------- 11. Now playing bar ------------------------------------------- */
+.main-nowPlayingWidget-coverArt img, .main-nowPlayingWidget-coverArt .cover-art,
+.main-nowPlayingWidget-coverArt { border-radius: var(--sb-radius-inner) !important; box-shadow: none !important; }
+.main-trackInfo-name, .main-trackInfo-name a { font-size: var(--sb-fs-5) !important; font-weight: 600 !important; letter-spacing: -0.01em !important; }
+.main-trackInfo-artists, .main-trackInfo-artists a { color: var(--sb-muted-fg) !important; }
+
+/* Transport: ghost pills; play/pause is a hairline pill so the accent stays on progress */
+.player-controls__buttons button {
+  border-radius: var(--sb-radius) !important;
+  color: var(--sb-muted-fg) !important;
+  transition: color var(--sb-fast) var(--sb-ease), background-color var(--sb-fast) var(--sb-ease);
+}
+.player-controls__buttons button:hover { color: var(--sb-fg) !important; background: var(--sb-state-hover) !important; transform: none !important; }
+.player-controls__buttons [data-testid="control-button-playpause"] {
+  width: var(--sb-control-md) !important;
+  height: var(--sb-control-md) !important;
+  background: transparent !important;
+  color: var(--sb-fg) !important;
+  box-shadow: inset 0 0 0 1px var(--sb-border-control) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+}
+.player-controls__buttons [data-testid="control-button-playpause"]:hover { box-shadow: inset 0 0 0 1px var(--sb-fg) !important; }
+/* Spotify's inner layer stays 32px and pins to the left of our 40px pill: fill and centre it */
+.player-controls__buttons [data-testid="control-button-playpause"] > span,
+.player-controls__buttons [data-testid="control-button-playpause"] [class*="__inner"] {
+  background: transparent !important;
+  color: var(--sb-fg) !important;
+  width: 100% !important;
+  height: 100% !important;
+  inset: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+/* On toggles: accent text + the existing dot (shape cue) */
+.player-controls__buttons button[aria-checked="true"],
+.main-shuffleButton-button[aria-checked="true"], .main-repeatButton-button[aria-checked="true"],
+.control-button--active,
+.main-nowPlayingBar-extraControls button[data-active="true"],
+.main-nowPlayingBar-extraControls button[aria-pressed="true"] { color: var(--sb-primary-text) !important; }
+.control-button--active-dot::after,
+.player-controls__buttons button[aria-checked="true"]::after,
+.main-nowPlayingBar-extraControls button[data-active="true"]::after { background-color: var(--sb-primary-text) !important; }
+.main-nowPlayingBar-extraControls button { border-radius: var(--sb-radius) !important; }
+.main-nowPlayingBar-extraControls button:hover { background: var(--sb-state-hover) !important; }
+/* DJ / promo buttons paint themselves inline */
+.main-nowPlayingBar-extraControls button[style*="background"] {
+  background: transparent !important;
+  outline: 1px solid var(--sb-border-control) !important;
+  color: var(--sb-fg) !important;
+}
+.main-nowPlayingBar-extraControls button[style*="background"] svg,
+.main-nowPlayingBar-extraControls svg[style*="color"] { color: var(--sb-fg) !important; fill: currentColor !important; }
+
+/* Progress + volume: a hairline track, accent fill, thumb on hover only */
+.progress-bar {
+  --fg-color: var(--sb-ring) !important;
+  --bg-color: var(--spice-highlight-elevated) !important;
+  --progress-bar-height: 3px !important;
+  --progress-bar-radius: var(--sb-radius-mark) !important;
+}
+.progress-bar:hover { --fg-color: var(--sb-ring) !important; }
+.progress-bar__slider { background: var(--sb-fg) !important; box-shadow: none !important; }
+.x-progressBar-fillColor { background-color: var(--sb-ring) !important; }
+.x-progressBar-progressBarBg { background-color: var(--spice-highlight-elevated) !important; }
+.volume-bar .progress-bar { --fg-color: var(--sb-fg) !important; }
+.volume-bar .progress-bar:hover { --fg-color: var(--sb-ring) !important; }
+
+/* ---------- 12. Right sidebar (now playing, queue) ------------------------ */
+.main-nowPlayingView-section, .main-nowPlayingView-content > div,
+.main-nowPlayingView-container [class*="encore-medium-devices-theme"] {
+  background: var(--sb-bg) !important;
+}
+.main-nowPlayingView-section {
+  border: var(--sb-hairline);
+  border-radius: var(--sb-radius) !important;
+}
+.main-nowPlayingView-headerContainer { border-bottom: 1px solid var(--sb-border-faint); }
+.main-nowPlayingView-headerContainer [class*="encore-text"] {
+  font-family: var(--sb-mono) !important;
+  font-size: var(--sb-fs-2) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--sb-ls-widest) !important;
+  text-transform: uppercase;
+}
+.main-nowPlayingView-coverArt, .main-nowPlayingView-coverArt img,
+.main-nowPlayingView-container img:not([class*="avatar"]) { border-radius: var(--sb-radius-inner) !important; box-shadow: none !important; }
+.main-nowPlayingView-contextItemInfo h1, .main-nowPlayingView-contextItemInfo [class*="headline"] {
+  font-size: var(--sb-fs-fluid-4) !important;
+  letter-spacing: var(--sb-ls-tight) !important;
+}
+/* Section headers inside the panel ("Lyrics preview", "Related music videos", "About the artist") */
+.Root__right-sidebar h2 {
+  font-family: var(--sb-mono) !important;
+  font-size: var(--sb-fs-2) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--sb-ls-widest) !important;
+  text-transform: uppercase;
+  color: var(--sb-muted-fg) !important;
+}
+
+/* Now playing title: heading voice */
+.Root__right-sidebar .main-watchFeed-contentWrapper [class*="encore-text-title"] {
+  font-size: var(--sb-fs-fluid-4) !important;
+  letter-spacing: var(--sb-ls-tight) !important;
+  font-weight: 600 !important;
+  line-height: 1.1 !important;
+}
+.Root__right-sidebar .main-watchFeed-contentWrapper [class*="encore-text-body-small"] {
+  font-family: var(--sb-mono) !important;
+  font-size: var(--sb-fs-2) !important;
+  letter-spacing: var(--sb-ls-widest) !important;
+  text-transform: uppercase;
+  color: var(--sb-muted-fg) !important;
+}
+
+/* ---------- 13. Lyrics ---------------------------------------------------- */
+.lyrics-lyrics-container, .lyrics-lyrics-background, [class*="lyrics-lyricsContent"] {
+  background: var(--sb-bg) !important;
+}
+.lyrics-lyricsContent-lyric, [data-testid="fullscreen-lyric"], [class*="lyrics-lyricsContent-lyric"],
+.MFEBmMwUCW5Qmg8VwGim {
+  font-family: var(--sb-sans) !important;
+  letter-spacing: var(--sb-ls-tight) !important;
+  font-weight: 600 !important;
+}
+
+/* Synced lyrics motion: the active line springs forward, the rest sit back in a
+   depth-of-field blur that deepens with distance, and each change ripples down
+   the following lines. Hovering the lyrics (to scroll or pick a line) clears it.
+
+   NOTE: Spotify ships these line classes hashed and spicetify's css-map doesn't
+   cover them, so they're tied to this Spotify build. If the motion stops after
+   a Spotify update, these names changed:
+     .MFEBmMwUCW5Qmg8VwGim  line      .xp5WpqjB3u9hFHWKn2aE  active
+     .NToFVceZLenbhmfcDb3s  past      .tixQoLB1xUrPglVJ91J4  upcoming */
+:root {
+  /* line spring: the same calm curve as the scroll flow (zeta 0.62, ~8% overshoot),
+     so a line rising into place and the list settling move as one family */
+  --sb-spring: var(--sb-lyric-flow-spring);
+  --sb-lyric-scale: 0.92;        /* inactive lines */
+  --sb-lyric-drop: 0.8em;        /* how far upcoming lines sit below their slot */
+  --sb-lyric-spring: 1500ms;     /* transform (the spring) */
+  --sb-lyric-fade: 1000ms;       /* opacity + blur */
+  --sb-lyric-stagger: 110ms;      /* ripple delay per line */
+  /* line states (theme.js reads these to animate a line out of its old state) */
+  --sb-ly-rest-opacity: 0.32;    --sb-ly-rest-blur: 2px;     /* far from the active line */
+  --sb-ly-next-opacity: 0.55;    --sb-ly-next-blur: 0.6px;   /* the line coming up */
+  --sb-ly-next2-opacity: 0.45;   --sb-ly-next2-blur: 1.1px;
+  --sb-ly-next3-opacity: 0.38;   --sb-ly-next3-blur: 1.6px;
+  --sb-ly-prev-opacity: 0.42;    --sb-ly-prev-blur: 0.9px;   /* the line just sung */
+  --sb-ly-glow: 0 0 1.25rem color-mix(in oklch, var(--sb-fg) 22%, transparent);
+  /* scroll flow (theme.js): each line springs to its new place after a scroll.
+     Calmer than the line spring (zeta 0.62, ~8% overshoot) so the list
+     settles rather than bounces. */
+  --sb-lyric-flow-spring: linear(
+    0, 0.005 1.0%, 0.028 2.5%, 0.076 4.3%, 0.146 6.2%, 0.237 8.3%, 0.343 10.5%, 0.456 12.8%,
+    0.572 15.2%, 0.683 17.8%, 0.785 20.4%, 0.873 23.1%, 0.946 25.8%, 1.002 28.7%, 1.042 31.6%,
+    1.068 34.5%, 1.081 37.5%, 1.083 40.6%, 1.079 43.7%, 1.069 46.9%, 1.056 50.2%, 1.043 53.5%,
+    1.030 56.8%, 1.019 60.2%, 1.009 63.6%, 1.002 67.1%, 0.998 70.6%, 0.995 74.1%, 0.993 77.7%,
+    0.993 81.3%, 0.994 85.0%, 0.995 88.7%, 0.996 92.4%, 0.997 96.2%, 1);
+  --sb-lyric-flow: 1300ms;
+  --sb-lyric-flow-stagger: 45ms;  /* extra delay per line below the active one */
+  --sb-lyric-flow-steps: 10;      /* cap on how many lines deep the cascade goes */
+}
+/* Opacity is deliberately not !important here: theme.js animates lines with the
+   Web Animations API, and !important declarations would override those. */
+.MFEBmMwUCW5Qmg8VwGim:is(.xp5WpqjB3u9hFHWKn2aE, .NToFVceZLenbhmfcDb3s, .tixQoLB1xUrPglVJ91J4) {
+  transform-origin: 0 50%;
+  transform: translateY(0) scale(var(--sb-lyric-scale));
+  opacity: var(--sb-ly-rest-opacity);
+  filter: blur(var(--sb-ly-rest-blur));
+  transition:
+    transform var(--sb-lyric-spring) var(--sb-spring),
+    opacity var(--sb-lyric-fade) var(--sb-ease),
+    filter var(--sb-lyric-fade) var(--sb-ease),
+    color var(--sb-lyric-fade) var(--sb-ease),
+    text-shadow var(--sb-lyric-fade) var(--sb-ease) !important;
+  will-change: transform, translate, filter, opacity;
+}
+/* Upcoming lines wait a little low; each one springs up into place as the song reaches it */
+.MFEBmMwUCW5Qmg8VwGim.tixQoLB1xUrPglVJ91J4 {
+  transform: translateY(var(--sb-lyric-drop)) scale(var(--sb-lyric-scale));
+}
+/* Active line: full size, sharp, a faint glow */
+.MFEBmMwUCW5Qmg8VwGim.xp5WpqjB3u9hFHWKn2aE {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  filter: none;
+  text-shadow: var(--sb-ly-glow);
+}
+/* Upcoming lines: blur deepens with distance, and the change ripples outward */
+.xp5WpqjB3u9hFHWKn2aE + .MFEBmMwUCW5Qmg8VwGim {
+  opacity: var(--sb-ly-next-opacity); filter: blur(var(--sb-ly-next-blur));
+  transition-delay: var(--sb-lyric-stagger) !important;
+}
+.xp5WpqjB3u9hFHWKn2aE + .MFEBmMwUCW5Qmg8VwGim + .MFEBmMwUCW5Qmg8VwGim {
+  opacity: var(--sb-ly-next2-opacity); filter: blur(var(--sb-ly-next2-blur));
+  transition-delay: calc(var(--sb-lyric-stagger) * 2) !important;
+}
+.xp5WpqjB3u9hFHWKn2aE + .MFEBmMwUCW5Qmg8VwGim + .MFEBmMwUCW5Qmg8VwGim + .MFEBmMwUCW5Qmg8VwGim {
+  opacity: var(--sb-ly-next3-opacity); filter: blur(var(--sb-ly-next3-blur));
+  transition-delay: calc(var(--sb-lyric-stagger) * 3) !important;
+}
+.xp5WpqjB3u9hFHWKn2aE + .MFEBmMwUCW5Qmg8VwGim + .MFEBmMwUCW5Qmg8VwGim + .MFEBmMwUCW5Qmg8VwGim ~ .MFEBmMwUCW5Qmg8VwGim {
+  transition-delay: calc(var(--sb-lyric-stagger) * 4) !important;
+}
+/* The line just sung fades back rather than snapping */
+.MFEBmMwUCW5Qmg8VwGim.NToFVceZLenbhmfcDb3s:has(+ .xp5WpqjB3u9hFHWKn2aE) {
+  opacity: var(--sb-ly-prev-opacity); filter: blur(var(--sb-ly-prev-blur));
+}
+/* Reading or scrolling by hand: everything comes into focus */
+:has(> .MFEBmMwUCW5Qmg8VwGim.xp5WpqjB3u9hFHWKn2aE):hover > .MFEBmMwUCW5Qmg8VwGim.MFEBmMwUCW5Qmg8VwGim {
+  filter: none;
+  opacity: 0.6;
+  transition-delay: 0ms !important;
+}
+:has(> .MFEBmMwUCW5Qmg8VwGim.xp5WpqjB3u9hFHWKn2aE):hover > .MFEBmMwUCW5Qmg8VwGim.MFEBmMwUCW5Qmg8VwGim:hover,
+:has(> .MFEBmMwUCW5Qmg8VwGim.xp5WpqjB3u9hFHWKn2aE):hover > .MFEBmMwUCW5Qmg8VwGim.xp5WpqjB3u9hFHWKn2aE { opacity: 1; }
+
+/* ---------- 14. Floating layers: the only shadows ------------------------- */
+.main-contextMenu-menu, [role="menu"], #context-menu > ul, .main-popupModal-container,
+.GenericModal, .GenericModal__overlay > div, .encore-announcement-set,
+[data-tippy-root] .main-contextMenu-tippy, .main-trackCreditsModal-container {
+  background: var(--sb-popover) !important;
+  border: var(--sb-hairline) !important;
+  border-radius: var(--sb-radius) !important;
+  box-shadow: var(--sb-shadow-popover) !important;
+}
+.main-contextMenu-menu, [role="menu"] { padding: var(--sb-space-1) !important; }
+.main-contextMenu-menuItemButton {
+  border-radius: var(--sb-radius-inner) !important;
+  font-size: var(--sb-fs-5) !important;
+  font-weight: 500 !important;
+}
+.main-contextMenu-menuItemButton:hover, .main-contextMenu-menuItemButton:focus { background: var(--sb-state-hover) !important; }
+.main-contextMenu-dividerAfter, .main-contextMenu-dividerBefore { border-color: var(--sb-border-faint) !important; }
+.GenericModal__overlay { background: color-mix(in oklch, var(--sb-bg) 72%, transparent) !important; }
+.main-trackCreditsModal-header h1, .GenericModal h1 {
+  text-transform: uppercase;
+  letter-spacing: var(--sb-ls-wider) !important;
+  line-height: 1 !important;
+  font-size: var(--sb-fs-6) !important;
+}
+/* Tooltips */
+.main-contextMenu-tippy .tippy-content, [data-tippy-root] [class*="Tooltip"],
+[data-encore-id="tooltip"] {
+  background: var(--sb-popover) !important;
+  color: var(--sb-fg) !important;
+  border: var(--sb-hairline);
+  border-radius: var(--sb-radius-inner) !important;
+  font-family: var(--sb-mono) !important;
+  font-size: var(--sb-fs-2) !important;
+  letter-spacing: var(--sb-ls-wider);
+  text-transform: uppercase;
+}
+/* Toasts: card fill, hairline, 3px left rule in the tone colour */
+[data-encore-id="snackbar"], .encore-announcement-set[class*="snackbar"], .main-notificationBubble-NotificationBubble {
+  background: var(--sb-card) !important;
+  color: var(--sb-fg) !important;
+  border: var(--sb-hairline) !important;
+  border-left: 3px solid var(--sb-primary) !important;
+  border-radius: var(--sb-radius) !important;
+}
+
+/* Menus scroll vertically only; hide the stray horizontal track */
+.main-contextMenu-menu .os-scrollbar-horizontal, [role="menu"] .os-scrollbar-horizontal { display: none !important; }
+.main-contextMenu-menu, [role="menu"] { overflow-x: hidden !important; }
+
+/* ---------- 15. Settings + forms ----------------------------------------- */
+.x-settings-container h1, [data-testid="settings-page"] h1 {
+  font-size: var(--sb-fs-display-1) !important;
+  letter-spacing: var(--sb-ls-tight) !important;
+  margin-bottom: var(--sb-space-4);
+}
+/* Section heads: accent eyebrow + hairline above, like a Sideby form */
+[data-testid="settings-page"] h2 {
+  color: var(--sb-primary-text) !important;
+  border-top: 1px solid var(--sb-border-faint);
+  padding-top: var(--sb-space-4);
+  margin-top: var(--sb-space-3);
+  width: 100%;
+}
+.x-settings-section h2, .x-settings-title {
+  font-family: var(--sb-mono) !important;
+  font-size: var(--sb-fs-2) !important;
+  font-weight: 400 !important;
+  letter-spacing: var(--sb-ls-widest) !important;
+  text-transform: uppercase;
+  color: var(--sb-primary-text) !important;
+}
+.x-settings-section { border-top: 1px solid var(--sb-border-faint); padding-top: var(--sb-space-4); }
+.x-toggle-indicatorWrapper { background: var(--sb-muted) !important; box-shadow: inset 0 0 0 1px var(--sb-border-control); }
+.x-toggle-input:checked ~ .x-toggle-indicatorWrapper { background: var(--sb-primary) !important; box-shadow: none; }
+.x-toggle-indicator { background: var(--sb-fg) !important; }
+/* Textareas: Marketplace leaks `textarea { border: 1px solid button; padding: 3px 5px }`
+   onto every textarea in the app. Give them the Sideby field recipe instead. */
+[role="dialog"] textarea, .GenericModal textarea {
+  background: var(--sb-card) !important;
+  color: var(--sb-fg) !important;
+  border: 1px solid var(--sb-border-control) !important;
+  border-radius: var(--sb-radius-inner) !important;
+  padding: var(--sb-space-3) var(--sb-space-2-5) var(--sb-space-2) !important;
+  margin: 0 !important;
+  font-size: var(--sb-fs-5) !important;
+  line-height: 1.45 !important;
+  outline: none !important;
+  transition: border-color var(--sb-fast) var(--sb-ease);
+}
+[role="dialog"] textarea:hover, .GenericModal textarea:hover { border-color: var(--sb-muted-fg) !important; }
+[role="dialog"] textarea:focus, .GenericModal textarea:focus { border-color: var(--sb-ring) !important; }
+.x-dropDown-dropDown, select, .x-settings-input, input[type="text"], input[type="search"] {
+  background: var(--sb-card) !important;
+  border: 1px solid var(--sb-border-control) !important;
+  border-radius: var(--sb-radius) !important;
+  color: var(--sb-fg) !important;
+}
+
+/* ---------- 16. Focus, scrollbars, motion ---------------------------------- */
+:focus-visible { outline: 2px solid var(--sb-ring) !important; outline-offset: 2px !important; }
+.os-scrollbar-handle, ::-webkit-scrollbar-thumb {
+  background: color-mix(in oklch, var(--sb-muted-fg) 30%, transparent) !important;
+  border-radius: var(--sb-radius-mark) !important;
+}
+.os-scrollbar-handle:hover, ::-webkit-scrollbar-thumb:hover { background: color-mix(in oklch, var(--sb-muted-fg) 55%, transparent) !important; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
